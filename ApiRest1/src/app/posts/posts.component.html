@@ -1,0 +1,33 @@
+<div class="pokemon-container">
+  <div *ngIf="loading" class="loading">Cargando Pokémon...</div>
+  
+  <div *ngIf="!loading" class="pokemon-grid">
+    <div *ngFor="let pokemon of pokemons" class="pokemon-card">
+      <img 
+        [src]="pokemon.sprites.other['official-artwork'].front_default || pokemon.sprites.front_default" 
+        [alt]="pokemon.name" 
+        class="pokemon-image"
+        (error)="pokemon.sprites.front_default = 'https://via.placeholder.com/200?text=No+Image'">
+      
+      <div class="pokemon-info">
+        <h3 class="pokemon-name">{{ pokemon.name | titlecase }}</h3>
+        <p class="pokemon-id">#{{ pokemon.id }}</p>
+        
+        <div class="pokemon-types">
+          <span 
+            *ngFor="let type of pokemon.types" 
+            class="type-badge type-{{type.type.name}}">
+            {{ type.type.name }}
+          </span>
+        </div>
+
+        <div class="pokemon-stats">
+          <p><strong>Experiencia:</strong> {{ pokemon.base_experience }}</p>
+          <p><strong>Altura:</strong> {{ pokemon.height / 10 }} m</p>
+          <p><strong>Peso:</strong> {{ pokemon.weight / 10 }} kg</p>
+          <p><strong>Habilidades:</strong> {{ getAbilityNames(pokemon.abilities) }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
